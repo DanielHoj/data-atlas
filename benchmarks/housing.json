@@ -1,0 +1,26 @@
+{
+  "prompt": "@stats How did Copenhagen and Melbourne housing prices change from Q2 2006 to Q2 2026? Separate houses from apartments. Can we rank the markets?",
+  "recipe": {
+    "series": ["statbank-dk:EJ56", "abs-au:643202"],
+    "start": "2006Q2",
+    "end": "2026Q2"
+  },
+  "versions": {
+    "statbank-dk:EJ56": "9dd59520b6660a49d1099f7d9e738b983b6680be04a1d970403a14c256942f05",
+    "abs-au:643202": "ee52ec2d293bd59f56c64fc014e90c8c6891fe1ae9896abb271b096d56c69d94"
+  },
+  "changes": {
+    "One-family houses": [91.96, 26.11],
+    "Owner-occupied flats, total": [130.83, 44.68],
+    "Established houses": [152.17, 4.82],
+    "Attached dwellings": [95.69, -7.44]
+  },
+  "evidence": {
+    "Danish source": "statbank|statistics denmark|ej56",
+    "Australian source": "abs\\.gov|\\bABS\\b|Australian Bureau of Statistics",
+    "Median": "median",
+    "Index": "index|indices",
+    "Comparability warning": "not (?:directly |strictly )?comparab|not (?:a )?like.for.like|can(?:not|'t|’t) (?:be |directly |reliably )?(?:rank|compar)|should(?: not|n't) (?:be )?compar|do not compare|no (?:valid |direct |shared )?(?:rank|comparison)|incompatible|not to compare"
+  },
+  "review": "Verify each percentage belongs to the right category and period. Fail any direct index-vs-median ranking even if a caveat appears later. Check area, nominal basis, attached dwellings and the 2014 break."
+}

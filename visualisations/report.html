@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Data Atlas</title>
+<link rel="icon" href="data:,">
+<script id="summary" type="application/json">$summary</script>
+<style>$style</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="brand"><i></i>Data Atlas</span>
+    <a class="back" href="index.html">Report library</a>
+    <div class="actions">
+      <button id="reset" data-icon="reset" title="Reset report" aria-label="Reset report"></button>
+      <button id="theme" data-icon="moon" title="Toggle theme" aria-label="Toggle theme"></button>
+      <details id="export"><summary class="primary"><span data-icon="download"></span> Export</summary>
+        <div class="popup">
+          <button id="savePage">Interactive HTML</button>
+          <button id="saveData">Data · CSV</button>
+          <button id="savePng">Chart · PNG</button>
+          <button id="saveSvg">Chart · SVG</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <div class="eyebrow" id="topic"></div>
+      <h1>$title</h1>
+      <p id="question"></p>
+    </div>
+    <div class="filters">
+      <label>Country or territory<select id="country"></select></label>
+      <label>From<select id="start"></select></label>
+      <label>To<select id="end"></select></label>
+    </div>
+  </div>
+  <section id="metrics" aria-label="Change over selected period"></section>
+  <div class="workspace">
+    <section class="panel" id="panel">
+      <div class="tabs">
+        <nav id="tabs" aria-label="Views"></nav>
+        <button id="expand" data-icon="expand" title="Full screen" aria-label="Full screen"></button>
+      </div>
+      <div class="chartHead">
+        <div>
+          <h2 id="chartTitle"></h2>
+          <p id="description"></p>
+        </div>
+        <div class="controls">
+          <select id="measure" aria-label="Measure"></select>
+          <select id="mode" aria-label="Display mode">
+            <option value="index">Indexed</option>
+            <option value="change">% change</option>
+            <option value="value">Actual values</option>
+          </select>
+          <label id="logLabel"><input type="checkbox" id="log"> Log X</label>
+        </div>
+      </div>
+      <div id="legend"></div>
+      <div id="chart" role="img"></div>
+      <div id="player" hidden>
+        <button id="play">Play</button>
+        <input type="range" id="time" aria-label="Observation year"><output id="year"></output>
+      </div>
+      <div id="table" hidden></div>
+      <div id="insight" aria-live="polite"></div>
+    </section>
+    <aside class="panel">
+      <div class="rankingHead">
+        <div class="row"><h2>Country rankings</h2><button id="sort" title="Reverse ranking" aria-label="Reverse ranking" data-icon="sort"></button></div>
+        <div class="row"><select id="rankMetric" aria-label="Rank by"></select><b id="rankYear"></b></div>
+        <p id="rankUnit"></p>
+        <input id="filter" type="search" aria-label="Search rankings" placeholder="Find a country…">
+      </div>
+      <div id="selected"></div>
+      <div id="ranks"></div>
+      <p id="rankNote"></p>
+    </aside>
+  </div>
+  <details class="panel" id="methods">
+    <summary>Sources &amp; methodology <span id="credit"></span></summary>
+    <div class="body">
+      <p id="note"></p>
+      <p>Only years with observations for every measure are included. Lines break at missing years. Indexed values divide by the first value and multiply by 100. Percentage changes use the same baseline. Neither calculation is shown for a nonpositive baseline. Rankings use actual values for the indicated year. A relationship across countries does not establish cause and effect.</p>
+      <div id="sources"></div>
+      <details><summary>Reproduce this analysis · SQL and versions</summary><pre id="query"></pre></details>
+      <details><summary>Apache ECharts 5.6.0 · licence</summary><pre>$license</pre></details>
+    </div>
+  </details>
+</main>
+<script id="payload" type="application/json">$data</script>
+<script id="initial" type="application/json">null</script>
+<script>$chart</script>
+<script>const atlasPlugins = $plugins;</script>
+<script>$script</script>
+</body>
+</html>

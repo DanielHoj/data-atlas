@@ -1,0 +1,5 @@
+{
+  "label": "Annual change",
+  "icon": "compare",
+  "description": "Year-on-year percentage changes for the selected metric"
+}

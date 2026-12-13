@@ -1,0 +1,9 @@
+{
+  "title": "Income and health",
+  "topic": "Global health",
+  "question": "How have life expectancy and child mortality changed as economies have grown?",
+  "note": "GDP is per person, adjusted for inflation and differences in living costs. Life expectancy is period life expectancy at birth. Child mortality is the share of live births dying before their fifth birthday. Changes in this rate are relative changes, not percentage points.",
+  "country": "BGD",
+  "start": 2000,
+  "metrics": ["gdp", "life-expectancy", "child-mortality"]
+}

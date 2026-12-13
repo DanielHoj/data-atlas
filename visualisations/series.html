@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Data Atlas</title>
+<link rel="icon" href="data:,">
+<script id="summary" type="application/json">$summary</script>
+<style>
+$style
+.notice {background:var(--wash);padding:16px 21px;border-radius:12px;margin-bottom:24px;border-left:4px solid var(--accent)}
+.notice strong {color:var(--accent);font-size:15px}
+.notice p {margin-top:4px;color:var(--ink);font-size:13px}
+.notice details {font-size:12px;color:var(--muted);margin-top:7px}
+.seriesGroup {margin:24px 0 32px}
+.seriesGroup h2 {font-size:22px;margin-top:3px}
+.seriesGroup > p {font-size:13px;margin:6px 0 14px;max-width:1000px}
+.seriesGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:18px}
+.plot {padding:19px 20px 10px;overflow:hidden}
+.plot .row {gap:8px;align-items:flex-start}
+.plot h3 {margin:0 0 5px;font-size:15px}
+.plot .row strong {font-size:23px;white-space:nowrap;letter-spacing:-.7px}
+.plot p {font-size:12px}
+.canvas {height:268px;width:100%;margin-top:8px}
+.plot details {padding:8px 0;font-size:12px;color:var(--muted)}
+.observations {overflow:auto;max-height:230px}
+.plot .filters {width:auto;margin:8px 0}
+.plot select,.filters select {min-width:92px}
+#credit {font-weight:400}
+@media(max-width:680px){
+  .bar{gap:7px}.actions button{padding:5px 8px;font-size:12px}.plot{padding:14px 12px 6px}
+  .plot .row strong{font-size:19px}.canvas{height:225px}
+  .intro .filters{justify-content:flex-start}.seriesGroup h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="brand"><i></i>Data Atlas</span>
+  <a class="back" href="index.html">Report library</a>
+  <div class="actions">
+    <button id="theme">Theme</button>
+    <button id="csv">CSV ↓</button>
+    <button id="html" class="primary">Save HTML</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow" id="topic"></div><h1>$title</h1><p id="question"></p></div>
+    <div class="filters" id="range"></div>
+  </div>
+  <section class="notice" id="policy">
+    <strong id="headline"></strong><p id="notice"></p>
+    <details id="checks"><summary>Comparability checks</summary><ul id="reasons"></ul></details>
+  </section>
+  <div id="groups"></div>
+  <details id="methods" class="panel">
+    <summary>Sources &amp; methodology <span id="credit"></span></summary>
+    <div class="body">
+      <p>Changes use the first and last observed values of the selected period. Percentage rates use percentage-point differences. Other series show relative change from a positive starting value. Gaps are missing observations. All values use their source units.</p>
+      <div id="sources"></div>
+      <details><summary>Saved recipe and snapshot IDs</summary><pre id="recipe"></pre></details>
+      <details><summary>Apache ECharts 5.6.0 · licence</summary><pre>$license</pre></details>
+    </div>
+  </details>
+</main>
+<script id="payload" type="application/json">$data</script>
+<script id="initial" type="application/json">null</script>
+<script>$chart</script>
+<script>$script</script>
+</body>
+</html>

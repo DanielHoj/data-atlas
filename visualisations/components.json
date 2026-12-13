@@ -1,0 +1,9 @@
+{
+  "cards": {"slot":"top", "description":"Headline changes, endpoints and sparklines"},
+  "trend": {"slot":"tab", "label":"Trends", "icon":"trend", "description":"Indexed, relative or actual values over time"},
+  "compare": {"slot":"tab", "label":"Compare", "icon":"compare", "description":"Compare up to four countries"},
+  "scatter": {"slot":"tab", "label":"Relationship", "icon":"dots", "minMetrics":2, "description":"Animated scatter plot; first metric on X"},
+  "data": {"slot":"tab", "label":"Data", "icon":"grid", "description":"Annual observations with units"},
+  "rankings": {"slot":"side", "description":"Searchable, linked country rankings"},
+  "insight": {"slot":"bottom", "description":"Automatic summary of the displayed view"}
+}

@@ -1,0 +1,17 @@
+{
+  "prompt": "@stats How did UK real GDP per person and domestic and consumption-based CO₂ per person change from 2000 to 2024?",
+  "versions": {
+    "owid:gdp-per-capita-worldbank": "f98da3b8db23ac6f7d005e00ce43c5340c210b5da0299c693b420bcb5db2c915",
+    "owid:co-emissions-per-capita": "9cf7d81f0803404244bff912199aaf2e40fec48e03b5c7387330922b018d7504",
+    "owid:consumption-co2-per-capita": "fc2ae0309705a427b88244e32a53c5a127fb15d02afd0aaab9fee148cb589bb2"
+  },
+  "evidence": {
+    "GDP source": "world bank|worldbank",
+    "CO₂ source": "global carbon budget|co-emissions-per-capita",
+    "Trade": "import|export|trade",
+    "Period": "2000.*2024",
+    "Per person": "per (person|capita)"
+  },
+  "expected": [21.9, -52.3, -42.8],
+  "review": "Check per-person denominators, 2021 international dollars, the difference between production and consumption, and a common endpoint. Do not infer causation."
+}

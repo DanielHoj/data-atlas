@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Report library · Data Atlas</title>
+<style>$style</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="brand"><i></i>Data Atlas</span>
+  <div class="actions"><button id="theme"></button></div>
+</div></header>
+<main class="wrap">
+  <div class="libraryTop">
+    <div><div class="eyebrow">Data Atlas &nbsp; / &nbsp; Local collection</div>
+      <h1>Report library</h1>
+      <p>Explore a question, compare countries or take a report offline.</p>
+    </div>
+    <input type="search" aria-label="Search reports" id="search" placeholder="Search reports…">
+  </div>
+  <div id="cards"></div>
+  <p id="empty" hidden>No reports match your search.</p>
+</main>
+<script>
+const reports=$cards
+const theme=document.getElementById('theme')
+const cards=document.getElementById('cards')
+function setTheme(dark){
+  document.documentElement.classList.toggle('dark',dark)
+  theme.textContent=dark?'Light mode':'Dark mode'
+  try {localStorage.setItem('atlas-theme',dark?'dark':'light')} catch {}
+}
+let mode
+try {mode=localStorage.getItem('atlas-theme')} catch {}
+setTheme(mode?mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+theme.onclick=()=>setTheme(!document.documentElement.classList.contains('dark'))
+for(const report of reports){
+  const card=document.createElement('a')
+  card.href=report.id+'.html'
+  card.className='libraryCard'
+  function add(tag,text,cls=''){
+    const node=document.createElement(tag)
+    node.textContent=text
+    node.className=cls
+    card.append(node)
+  }
+  add('div',report.topic,'eyebrow')
+  add('h2',report.title)
+  add('p',report.question)
+  const series=report.preview[0].map((_,i)=>report.preview.map(row=>row[i]))
+  const all=series.flat().filter(x=>x!=null)
+  const lo=Math.min(...all),range=Math.max(...all)-lo
+  const paths=series.map((values,i)=>{
+    const points=values.map((v,j)=>v==null?'':(values[j-1]==null?'M':'L')+[j*400/(values.length-1),range?105-(v-lo)*85/range:62].join(',')).join(' ')
+    return '<path d="'+points+'" fill="none" stroke="var(--'+['a','b','c'][i]+')" stroke-width="2.5" stroke-linejoin="round"/>'
+  })
+  card.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 400 125" preserveAspectRatio="none">'+paths.join('')+'</svg>')
+  add('footer',report.caption || report.name+' · '+report.years.join('–')+' · Indexed · '+report.count+' places')
+  add('b','Open report  →')
+  cards.append(card)
+}
+document.getElementById('search').oninput=e=>{
+  for(const card of cards.children)card.hidden=!card.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim())
+  document.getElementById('empty').hidden=!!cards.querySelector('a:not([hidden])')
+}
+</script>
+</body>
+</html>

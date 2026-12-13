@@ -1,0 +1,37 @@
+{
+  "gdp": {
+    "slug": "gdp-per-capita-worldbank",
+    "column": "GDP per capita",
+    "label": "Real GDP per person",
+    "unit": "2021 international $",
+    "decimals": 0
+  },
+  "domestic-co2": {
+    "slug": "co-emissions-per-capita",
+    "column": "CO₂ emissions per capita",
+    "label": "Domestic CO₂",
+    "unit": "tonnes per person",
+    "decimals": 2
+  },
+  "consumption-co2": {
+    "slug": "consumption-co2-per-capita",
+    "column": "Per capita consumption-based CO₂ emissions",
+    "label": "Consumption CO₂",
+    "unit": "tonnes per person",
+    "decimals": 2
+  },
+  "life-expectancy": {
+    "slug": "life-expectancy",
+    "column": "Life expectancy",
+    "label": "Life expectancy",
+    "unit": "years",
+    "decimals": 1
+  },
+  "child-mortality": {
+    "slug": "child-mortality-igme",
+    "column": "Child mortality rate",
+    "label": "Child mortality",
+    "unit": "deaths per 100 live births",
+    "decimals": 2
+  }
+}

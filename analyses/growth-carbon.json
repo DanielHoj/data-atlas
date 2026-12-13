@@ -1,0 +1,9 @@
+{
+  "title": "Economic growth and carbon emissions",
+  "topic": "Environment",
+  "question": "Can an economy grow while emissions per person fall, even after accounting for trade?",
+  "note": "All three measures are per person. GDP is adjusted for inflation and differences in living costs. CO₂ covers fossil fuels and industry, excluding land-use change. Consumption adds emissions embodied in imports and subtracts those in exports.",
+  "country": "GBR",
+  "start": 2000,
+  "metrics": ["gdp", "domestic-co2", "consumption-co2"]
+}

@@ -1,0 +1,9 @@
+{
+  "series": [
+    "copenhagen-housing",
+    "melbourne-housing"
+  ],
+  "years": 20,
+  "title": "Housing in Copenhagen and Melbourne",
+  "question": "How did each housing measure change over the last 20 years?"
+}

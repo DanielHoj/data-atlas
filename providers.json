@@ -1,0 +1,122 @@
+{
+  "owid": {
+    "name": "Our World in Data",
+    "scope": "Live chart search · country and global indicators"
+  },
+  "local": {
+    "name": "Local files",
+    "scope": "CSV, Excel (.xlsx), JSON and NDJSON · configurable fields"
+  },
+  "statbank-dk": {
+    "name": "Statistics Denmark",
+    "scope": "Copenhagen province · quarterly housing",
+    "datasets": {
+      "EJ56": {
+        "title": "Copenhagen housing prices",
+        "alias": "copenhagen-housing",
+        "url": "https://api.statbank.dk/v1/data/EJ56/CSV?lang=en&OMR%C3%85DE=01&EJENDOMSKATE=0111,2103&TAL=100&Tid=*",
+        "methodology": "https://www.dst.dk/en/Statistik/dokumentation/documentationofstatistics/sales-of-real-property/comparability",
+        "frequency": "quarterly",
+        "measure": "residential property prices",
+        "statistic": "price index",
+        "geography": "province",
+        "basis": "nominal",
+        "quality": "adjusted",
+        "unit": "index points",
+        "note": "Byen København province (01), not the municipality. SPAR quality-adjusted indices for one-family houses (0111) and owner-occupied flats (2103). Not sale prices in DKK.",
+        "reader": "ej56"
+      }
+    }
+  },
+  "abs-au": {
+    "name": "Australian Bureau of Statistics",
+    "scope": "Metropolitan Melbourne · quarterly transfers",
+    "datasets": {
+      "643202": {
+        "title": "Melbourne housing prices",
+        "alias": "melbourne-housing",
+        "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release",
+        "methodology": "https://www.abs.gov.au/methodologies/total-value-dwellings-methodology/sep-quarter-2026",
+        "frequency": "quarterly",
+        "measure": "residential property prices",
+        "statistic": "sale median",
+        "geography": "metropolitan area",
+        "basis": "nominal",
+        "quality": "unadjusted",
+        "unit": "thousand AUD",
+        "currency": "AUD",
+        "incompatible": ["price index"],
+        "note": "ABS Table 2: established houses (A83728549A) and attached dwellings (A83728550K, includes townhouses). ABS explicitly prohibits interpreting or comparing unstratified median movements as price-index movements. Boundaries changed historically; source changed in 2014Q1. Recent quarters are revisable.",
+        "reader": "abs_transfers"
+      }
+    }
+  },
+  "world-bank": {
+    "name": "World Bank",
+    "scope": "World Development Indicators · annual country and regional totals",
+    "datasets": {
+      "SP.POP.TOTL": {
+        "title": "Population, total",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000",
+        "frequency": "annual",
+        "unit": "people",
+        "measure": "mid-year population",
+        "statistic": "estimate",
+        "geography": "country or aggregate",
+        "note": "Includes World Bank aggregates. Mid-year estimates.",
+        "reader": "wdi"
+      }
+    }
+  },
+  "eurostat": {
+    "name": "Eurostat",
+    "scope": "European countries and regions · annual population",
+    "datasets": {
+      "tps00001": {
+        "title": "Population on 1 January",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?lang=en",
+        "frequency": "annual",
+        "unit": "people",
+        "measure": "population on 1 January",
+        "statistic": "count",
+        "geography": "country or aggregate",
+        "note": "Includes EU and euro area aggregates.",
+        "reader": "eurostat"
+      }
+    }
+  },
+  "ons-uk": {
+    "name": "Office for National Statistics",
+    "scope": "United Kingdom · monthly inflation",
+    "datasets": {
+      "D7G7": {
+        "title": "UK consumer price inflation (CPI)",
+        "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
+        "frequency": "monthly",
+        "unit": "%",
+        "measure": "consumer price inflation",
+        "statistic": "annual rate",
+        "geography": "country",
+        "note": "All items; annual percentage rate observed monthly.",
+        "reader": "ons"
+      }
+    }
+  },
+  "fred": {
+    "name": "Federal Reserve Bank of St. Louis",
+    "scope": "United States · monthly employment",
+    "datasets": {
+      "UNRATE": {
+        "title": "US unemployment rate",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+        "frequency": "monthly",
+        "unit": "%",
+        "measure": "unemployment",
+        "statistic": "rate",
+        "geography": "country",
+        "note": "Bureau of Labor Statistics, seasonally adjusted, via FRED.",
+        "reader": "fred"
+      }
+    }
+  }
+}
